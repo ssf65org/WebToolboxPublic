@@ -1,28 +1,32 @@
 # WebToolbox Chrome Extension Privacy Policy
 
-Last updated: October 16, 2026.
+Last updated: December 11, 2026.
 
 This policy describes the WebToolbox Chrome extension, including the preview,
-copy/reveal, click-to-fill, Login capture, confirmed Save/Update and local
-diagnostics/download functionality in version 0.3.6. The extension connects to
-the WebToolbox server you configure. It does not include a publisher-operated
+copy/reveal, click-to-fill, inline suggestions, Login capture, manual Login review,
+confirmed Save/Update, website icons and local diagnostics/download functionality
+in version 0.4.0, including the corresponding features of earlier versions. The
+extension connects to the WebToolbox server you configure. It does not include a publisher-operated
 hosted vault service. This policy does not replace the practices of your chosen server operator, Google
 Chrome, the Chrome Web Store or GitHub.
 
 ## Purpose and information handled
 
 Information is used to find, preview, copy and fill Login records, and to offer
-confirmed creation or credential updates after a supported login submission.
+confirmed creation or credential updates after a supported login submission or
+your explicit Save new Login action.
 
-- **Settings.** The configured server origin, global Login capture preference
-  and temporary pending settings needed to recover an interrupted Chrome
-  permission prompt are saved in local extension storage. Capture is enabled by
+- **Settings.** The configured server origin, separate global Login capture and
+  inline suggestion preferences, and temporary pending settings needed to recover
+  an interrupted Chrome permission prompt are saved in local extension storage. Capture is enabled by
   default, subject to Chrome website access and a compatible signed-in server.
+  Inline suggestions also default on and have their own independent setting.
 - **Website addresses and titles.** Opening the popup uses the current tab's
-  origin (scheme, host and effective port) for server-side matching. Capture
+  origin (scheme, host and effective port) for server-side matching. Opening inline
+  suggestions also uses the permitted page origin for matching. Capture
   observers also use permitted top-level website origins to check server access.
-  On supported submission, the source page title becomes the proposed record
-  name, and its original URL (origin plus path, without query string or fragment)
+  On supported submission or manual Save new Login, the source page title becomes
+  the proposed record name, and its original URL (origin plus path, without query string or fragment)
   becomes the proposed website address. The title and URL remain local during
   automatic comparison; they are sent to your server only for a confirmed new
   record. A title or path can itself contain personal information. Review them
@@ -40,8 +44,36 @@ confirmed creation or credential updates after a supported login submission.
   precedence; ambiguous, hidden, disabled, ignored, unrelated and non-login
   fields remain excluded. Read-only password inputs are excluded, and Fill never
   writes a read-only input. This does not merge credentials from earlier pages
-  or steps; values are read only at the supported deliberate submission.
-- **Automatic credential comparison.** Before showing a badge or capture offer,
+  or steps; automatic capture reads values only at the supported deliberate
+  submission. Native form-associated submit controls can qualify independently
+  of their label language after the form and gesture pass existing checks.
+- **Inline suggestions.** When enabled with Chrome website access, packaged
+  scripts inspect supported top-level login-field metadata and show an in-field
+  icon and dropdown with matching record names, usernames and available saved
+  website icons. Passwords and one-time codes are not shown in the dropdown.
+  Typed usernames filter the retrieved list locally using a case-insensitive
+  prefix; keystrokes and the typed filter are not sent to the server. Selecting a
+  Login requests fresh values and fills supported fields, without submitting the
+  website. Suggestions do not read the website password merely to display or
+  filter matching items.
+- **Manual Login review.** If there are no matching suggestions, your explicit
+  Save new Login click reads the supported username/password in that form and
+  stages the normal review. It can work with automatic capture disabled. An empty
+  password is permitted at your choice. Clicking Save new Login does not itself
+  save a vault record; a separate final Save or Update is required. The temporary
+  candidate uses the same trusted session-storage, expiry and cleanup controls.
+- **Website icons.** Compatible servers can return saved icon bytes with Login
+  summaries and previews. The extension displays these locally and uses a glyph
+  fallback if absent or unusable; it does not fetch an icon service while you
+  browse. When you explicitly create or update a Login, your server may fetch a
+  public HTTPS website icon using the saved website origin. The contacted website
+  or icon host receives the server's network request, including its IP address and
+  requested resource. This fetch sends no vault username/password, browser cookies
+  or WebToolbox authentication headers. The normalized image and origin are stored
+  inside the encrypted record payload and can accompany encrypted history, exports
+  and supported offline copies. HTTP, localhost and private-network addresses use
+  the local fallback under the icon-fetch policy. No publisher icon service is used.
+- **Credential comparison.** For automatic captures and manually staged reviews,
   the extension sends the original origin, exact username when available, a fresh
   random nonce and a nonce/session/origin-bound password digest to your chosen
   server. The raw submitted password is not sent for this automatic comparison.
@@ -50,7 +82,8 @@ confirmed creation or credential updates after a supported login submission.
   prevent password guessing if the request is exposed. HTTPS remains essential.
   Comparison requests do not extend the server session or capture deadline.
 - **Login summaries and selected previews.** The server returns matching record
-  names, identifiers, template metadata and usernames where permitted. A selected
+  names, identifiers, template metadata, usernames and optional saved website icons
+  where permitted. A selected
   preview can include usernames, passwords, URLs, email/phone/address/text/secret
   fields, notes, tags and location. Generated OTP codes include timing data;
   OTP setup secrets, attachment contents and version history are not returned.
@@ -63,7 +96,8 @@ confirmed creation or credential updates after a supported login submission.
 - **Explicit clipboard output.** A field's copy action rechecks access and writes
   that value to the system clipboard. The extension does not read the clipboard.
   Revealing a masked field is separate and does not copy it.
-- **Explicit Fill output.** Clicking Fill requests fresh mapped username/password
+- **Explicit Fill output.** Clicking Fill or selecting an inline Login requests
+  fresh mapped username/password
   values and generated OTP codes for supported fields, bound to the selected
   record/template revision and origin. The server receives identifiers, revision,
   origin and role names, not DOM selectors or page contents. Values go temporarily
@@ -108,9 +142,12 @@ metadata, including your client IP and session authentication.
 There is no separate publisher analytics service, advertising, telemetry, data
 sale, AI-training upload or remote executable code. Background scripts observe
 supported login submissions on Chrome-permitted websites while capture is enabled;
+inline suggestions separately inspect supported fields while their setting is on;
 this is not a browsing-history recording service. The extension has no history
 permission and does not retain or upload a browsing history. Turning capture off
-disables that observation. Preview OTP renewal never fills a website.
+disables automatic submission observation. It does not disable separately enabled
+inline suggestions or the user-invoked manual review action. Preview OTP renewal
+never fills a website.
 
 Your server retains its own encrypted vault, record history, sessions, logs and
 backups. Browser API audit metadata includes event time, user identifier when
@@ -129,7 +166,8 @@ review.
 ## Storage and retention
 
 Local extension storage contains non-secret connection settings and the global
-capture preference, not vault credentials. Chrome sync storage is not used.
+capture and inline suggestion preferences, not vault credentials. Chrome sync
+storage is not used.
 Chrome separately manages website permissions and session cookies.
 
 Diagnostics are enabled automatically and stored separately in trusted,
@@ -147,8 +185,10 @@ until you remove it and may be larger than the storage cap because of formatting
 and export metadata. Clearing or expiring the extension log does not remove a
 downloaded copy.
 
-Matching results and selected previews live in popup memory. Closing the popup
-clears that view; errors, configuration changes and inactivity also clear affected
+Matching results and selected previews live in popup memory. Inline matching
+results and locally decoded icons are temporary, are cleared on dismissal or
+cleanup, and are not written as vault data to local or sync storage. Closing the
+popup clears that view; errors, configuration changes and inactivity also clear affected
 views. The supporting server's preview inactivity timeout defaults to 60 seconds,
 configurable from 1 to 3600. Explicit successful data requests restart it; focus
 changes and automatic OTP refresh do not. Clear preview on focus loss defaults
@@ -195,17 +235,18 @@ records, sessions, history, logs or backups.
 | Permission | Purpose |
 | --- | --- |
 | `activeTab` | Read the invoked website URL and temporarily access that page for explicit Fill. |
-| `scripting` | Execute packaged isolated detection/Fill and metadata inspection code, and register packaged top-level capture observers on Chrome-permitted websites. |
+| `scripting` | Execute packaged isolated detection/Fill, inline suggestions and metadata inspection code, and register packaged top-level observers on Chrome-permitted websites. |
 | `storage` | Save non-secret settings locally and restrict temporary captures/recovery receipts and bounded diagnostic metadata to memory-only trusted session storage. |
 | `clipboardWrite` | Copy only after an explicit field copy action. |
 | `alarms` | Schedule cleanup of expiring captured credentials and diagnostic metadata; no periodic browsing-history collection or background OTP polling. |
-| Optional HTTPS/loopback host access | Connect to your selected server. When capture is enabled, request website access for supported HTTPS sites and loopback development pages. |
+| Optional HTTPS/loopback host access | Connect to your selected server. When capture or inline suggestions are enabled, request website access for supported HTTPS sites and loopback development pages. |
 
 There are no mandatory all-site host grants, history, cookie-reading or
-clipboard-reading permissions. Enabling capture and saving settings requests
-broad optional website access; Chrome may show a read/change website-data prompt.
-You control those grants in Chrome. Disabling capture stops observers and clears
-captures, but does not automatically remove previously approved website grants.
+clipboard-reading permissions. Saving settings with capture or inline
+suggestions enabled requests broad optional website access; Chrome may show a read/change website-data prompt.
+You control those grants in Chrome. Disabling capture stops automatic submission
+observation and clears affected candidates. Inline suggestions have a separate
+switch. Disabling either feature does not automatically remove approved grants.
 The configured WebToolbox server is excluded from capture observation. Incognito
 use is disabled. All scripts and public-suffix matching data ship in the package;
 no remote executable code is downloaded.
@@ -217,7 +258,8 @@ no certificate bypass. Use synthetic data on development fixtures.
 ## Your choices and support
 
 - Change your server or the global **Enable Login capture** checkbox in extension
-  Settings. Save the change to apply it. Discard an individual capture with its X.
+  Settings. Control Show inline Login suggestions separately. Save the change to
+  apply it. Discard an individual capture with its X.
 - Review the proposed name, website and credentials, then choose New item or an
   explicit Update existing target. Back retains the existing capture deadline;
   neither Back nor closing review saves a record.

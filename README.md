@@ -14,6 +14,14 @@ After a supported login submission, Login capture can offer **New item** or
 
 ### Release status
 
+Version **0.4.0** is prepared locally and is not yet published. It adds inline
+Login suggestions with local username filtering, explicit Save new Login review
+(including an optional empty password), saved website icons on compatible servers,
+and form-based native submit capture independent of button-label language. The
+owner confirmed capture on Coursera, nv.ua and another website with Russian
+login-button text. The existing published release remains listed below until
+the owner completes Store review/publication.
+
 Version **0.3.6** is published in the Chrome Web Store, as confirmed by the operator
 on October 16, 2026. It includes local diagnostic logs, capture field/decision
 reports and JSON downloads, plus capture responsiveness and login-form fixes.
@@ -24,14 +32,37 @@ password-only creation with an empty username on an updated server, or an explic
 password-only update that preserves the saved username. Two-step read-only
 username capture/review was operator-confirmed before publication. It retains
 template participation, global Login capture, unchanged-credential suppression
-and confirmed Save/Update. Genuine Store-installed update checks for 0.3.6 remain
-pending; the earlier confirmed 0.2.4-to-0.3.0 update does not cover this release.
+and confirmed Save/Update. On October 21, 2026, the operator confirmed the genuine
+Store-installed 0.3.6 update, expected version/identity, retained server/capture
+settings, capture/preview/Fill and diagnostic Download, plus publication of the
+README/privacy updates prepared for this release. The 0.3.6 release follow-up is
+closed on that operator-confirmed basis.
 
 The existing unlisted item is
 [WebToolbox in the Chrome Web Store](https://chromewebstore.google.com/detail/webtoolbox/fadbcipjnkmpjpakgfglcljakmmjohka).
 Anyone with an unlisted link can install it; unlisted is not private distribution.
 
 ### Features
+
+For the prepared 0.4.0 update:
+
+- On supported top-level login fields, choose an inline suggestion to fill fresh
+  values. Typing filters usernames locally; passwords and OTPs are not displayed
+  in the dropdown and filtering does not send keystrokes to the server.
+- If no Login matches, click **Save new Login** to review the form, then separately
+  confirm **Save**. This works with automatic capture off and can save an empty
+  password at your choice.
+- Compatible servers supply saved website icons; unavailable images use a local
+  fallback. On explicit Login create/update, the server may fetch a public HTTPS
+  icon and store it in the encrypted record. Browsing does not contact an icon
+  service through the extension.
+- **Show inline Login suggestions** and **Enable Login capture** are independent
+  Settings controls, both on by default and subject to Chrome website access.
+  Either enabled feature can request optional website grants when settings save.
+- Form-associated native login submits can qualify in any button language after
+  supported field and trusted-gesture checks. Custom non-submit and form-less
+  controls retain existing recognition hints. Dynamic SPA, iframe and Shadow DOM
+  compatibility remain separate planned follow-ups.
 
 - Match every URL field in eligible records. Each URL supports **Only match exact
   host**; otherwise base-domain/subdomain matching respects scheme, effective port
@@ -103,7 +134,9 @@ Manage active server sessions through **Profile → Sessions**.
 ### Capture and cleanup settings
 
 In extension Settings, uncheck **Enable Login capture** and save to stop observers
-everywhere and discard pending captures. Existing Chrome website grants remain
+everywhere and discard pending captures. Inline suggestions have their own
+**Show inline Login suggestions** switch; turning capture off does not turn them
+off or prevent user-invoked Save new Login review. Existing Chrome website grants remain
 approved; manage them separately in Chrome's extension site-access controls.
 The configured server is excluded from observation. Incognito is not supported.
 
