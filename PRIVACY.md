@@ -1,11 +1,13 @@
 # WebToolbox Chrome Extension Privacy Policy
 
-Last updated: December 11, 2026.
+Last updated: December 15, 2026.
 
 This policy describes the WebToolbox Chrome extension, including the preview,
 copy/reveal, click-to-fill, inline suggestions, Login capture, manual Login review,
 confirmed Save/Update, website icons and local diagnostics/download functionality
-in version 0.4.0, including the corresponding features of earlier versions. The
+in version 0.5.0, including dynamic SPA forms, permitted HTTP(S) frames,
+open/closed website Shadow DOM and the corresponding features of earlier versions.
+The [README](README.md) identifies the currently published and candidate versions. The
 extension connects to the WebToolbox server you configure. It does not include a publisher-operated
 hosted vault service. This policy does not replace the practices of your chosen server operator, Google
 Chrome, the Chrome Web Store or GitHub.
@@ -23,17 +25,26 @@ your explicit Save new Login action.
   Inline suggestions also default on and have their own independent setting.
 - **Website addresses and titles.** Opening the popup uses the current tab's
   origin (scheme, host and effective port) for server-side matching. Opening inline
-  suggestions also uses the permitted page origin for matching. Capture
-  observers also use permitted top-level website origins to check server access.
+  suggestions uses the permitted document origin. For embedded Login forms,
+  matching, Fill and comparison use the frame's origin; the containing page and
+  embedded site both need existing website access. Capture observers use these
+  permitted document origins to check server access. Full temporary source and
+  containing-page URLs, titles and native frame/document identifiers can be held
+  locally to validate operations against navigation or replacement.
   On supported submission or manual Save new Login, the source page title becomes
   the proposed record name, and its original URL (origin plus path, without query string or fragment)
   becomes the proposed website address. The title and URL remain local during
   automatic comparison; they are sent to your server only for a confirmed new
   record. A title or path can itself contain personal information. Review them
   before saving; the proposed name can be edited.
-- **Website login fields.** Packaged scripts inspect supported ordinary
-  top-level inputs: types, labels, autocomplete hints, visibility, form ownership,
-  destinations and constraints. This metadata and page HTML stay local. When
+- **Website login fields.** Packaged scripts inspect supported native inputs in
+  ordinary documents, dynamic SPA forms, permitted HTTP(S) frames and open/closed
+  website Shadow DOM: types, labels, autocomplete hints, visibility, form ownership,
+  destinations and constraints. Closed website roots are accessible to these
+  isolated extension scripts without making them open to page scripts. Metadata
+  observation covers form changes, rendered slots and root attachment while the
+  relevant feature is active; its bounded structure scans read no input values
+  or server data. This metadata and page HTML stay local. When
   capture is enabled and Chrome allows the website, an observer reads supported
   username/password values after deliberate login submission. It does not read
   website one-time codes for capture. It respects supported exclusion markers,
@@ -48,7 +59,8 @@ your explicit Save new Login action.
   submission. Native form-associated submit controls can qualify independently
   of their label language after the form and gesture pass existing checks.
 - **Inline suggestions.** When enabled with Chrome website access, packaged
-  scripts inspect supported top-level login-field metadata and show an in-field
+  scripts inspect supported per-document login-field metadata, including permitted
+  embedded forms and open/closed website roots, and show an in-field
   icon and dropdown with matching record names, usernames and available saved
   website icons. Passwords and one-time codes are not shown in the dropdown.
   Typed usernames filter the retrieved list locally using a case-insensitive
@@ -208,6 +220,16 @@ subsequent requests recheck access. Supported same-registered-domain redirects
 can retain the original source URL/title and deadline in the same tab. Unknown
 suffixes and local/IP addresses retain only exact-origin behavior.
 
+Embedded candidates and interrupted-write receipts retain separate source and
+containing-document bindings locally. A completed capture can remain reviewable
+after its frame is removed while the containing document stays unchanged;
+containing-page navigation or replacement invalidates it. Source URLs proposed
+for saved Logins still omit query strings and fragments. Inputs from separate
+documents or form-less root areas are not combined, and no earlier-step credential
+cache is introduced. Temporary page-node/root references and metadata observation
+are not written to persistent extension storage; stopping both inline and capture
+observation also stops the root-attachment scan.
+
 Automatic comparison digests/nonces are transient and are not saved or logged.
 Before confirmed write dispatch, captured credentials are discarded; an interrupted
 response may leave a restricted memory-only receipt containing operation/binding
@@ -235,7 +257,7 @@ records, sessions, history, logs or backups.
 | Permission | Purpose |
 | --- | --- |
 | `activeTab` | Read the invoked website URL and temporarily access that page for explicit Fill. |
-| `scripting` | Execute packaged isolated detection/Fill, inline suggestions and metadata inspection code, and register packaged top-level observers on Chrome-permitted websites. |
+| `scripting` | Execute packaged isolated detection/Fill, inline suggestions and metadata inspection code, and register per-document observers on Chrome-permitted websites, including permitted HTTP(S) frames and open/closed website roots. |
 | `storage` | Save non-secret settings locally and restrict temporary captures/recovery receipts and bounded diagnostic metadata to memory-only trusted session storage. |
 | `clipboardWrite` | Copy only after an explicit field copy action. |
 | `alarms` | Schedule cleanup of expiring captured credentials and diagnostic metadata; no periodic browsing-history collection or background OTP polling. |

@@ -14,13 +14,21 @@ After a supported login submission, Login capture can offer **New item** or
 
 ### Release status
 
-Version **0.4.0** is prepared locally and is not yet published. It adds inline
+Version **0.5.0** is packaged as a release candidate; Store upload, review and
+publication are pending. It extends supported Login workflows to dynamic SPA
+forms, permitted same-origin and cross-origin iframes, and open/closed website
+Shadow DOM. Version 0.4.0 remains the published Store release until the owner
+completes this update.
+
+Version **0.4.0** is published in the Chrome Web Store, as reported by the owner
+on December 13, 2026. It adds inline
 Login suggestions with local username filtering, explicit Save new Login review
 (including an optional empty password), saved website icons on compatible servers,
 and form-based native submit capture independent of button-label language. The
 owner confirmed capture on Coursera, nv.ua and another website with Russian
-login-button text. The existing published release remains listed below until
-the owner completes Store review/publication.
+login-button text. On December 15, 2026, the owner confirmed the genuine Store-installed version,
+all retained settings and working inline suggestions, Fill and capture, closing
+the 0.4.0 release follow-up. The previous release history is retained below.
 
 Version **0.3.6** is published in the Chrome Web Store, as confirmed by the operator
 on October 16, 2026. It includes local diagnostic logs, capture field/decision
@@ -44,7 +52,23 @@ Anyone with an unlisted link can install it; unlisted is not private distributio
 
 ### Features
 
-For the prepared 0.4.0 update:
+Added in the 0.5.0 candidate:
+
+- Rediscover supported forms when a single-page website mounts, replaces or
+  changes its login area. Route changes dismiss old suggestions and require a
+  fresh interaction.
+- Use suggestions, Fill, inspection and capture/review inside permitted HTTP(S)
+  iframes. Matching uses the embedded site's origin; both that site and the
+  containing page need existing website access. The toolbar can follow one
+  unambiguous focused frame.
+- Use supported native inputs inside open, closed and nested website Shadow DOM.
+  Host/slot visibility and exclusion markers remain effective; separate form-less
+  root areas are not combined into one Login.
+- Review a completed embedded capture using its original source URL even if the
+  frame disappears, while its containing document remains unchanged. Final Save
+  or Update stays explicit.
+
+Added in 0.4.0:
 
 - On supported top-level login fields, choose an inline suggestion to fill fresh
   values. Typing filters usernames locally; passwords and OTPs are not displayed
@@ -61,8 +85,8 @@ For the prepared 0.4.0 update:
   Either enabled feature can request optional website grants when settings save.
 - Form-associated native login submits can qualify in any button language after
   supported field and trusted-gesture checks. Custom non-submit and form-less
-  controls retain existing recognition hints. Dynamic SPA, iframe and Shadow DOM
-  compatibility remain separate planned follow-ups.
+  controls retain existing recognition hints. The 0.5.0 candidate adds the
+  dynamic SPA, iframe and Shadow DOM support described above.
 
 - Match every URL field in eligible records. Each URL supports **Only match exact
   host**; otherwise base-domain/subdomain matching respects scheme, effective port
@@ -100,10 +124,12 @@ For the prepared 0.4.0 update:
   snapshot with all field reports, timestamps, timezone and extension/Chrome
   versions; nothing is uploaded automatically.
 
-Ordinary top-level inputs are supported. Split OTP boxes, iframe/shadow/custom
-controls, signup/password-change/recovery flows and automatic website submission
-are outside the current contract. Capture detects a submission, not proof that
-sign-in succeeded. Review before saving.
+The 0.5.0 candidate supports eligible native inputs in ordinary documents,
+dynamic forms, permitted HTTP(S) frames and open/closed website roots. Split OTP
+boxes, custom controls without supported native inputs, opaque or inherited
+non-HTTP(S) frames, signup/password-change/recovery flows and automatic website
+submission remain outside the contract. Capture detects a submission, not proof
+that sign-in succeeded. Review before saving.
 
 ### Requirements and setup
 
